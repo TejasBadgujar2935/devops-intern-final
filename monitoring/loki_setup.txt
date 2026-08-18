@@ -1,0 +1,32 @@
+Grafana Loki Setup
+==================
+
+Purpose:
+Loki is used to collect and query application/container logs.
+
+1. Start Loki locally:
+
+docker run -d --name loki -p 3100:3100 grafana/loki:latest
+
+2. Check Loki readiness:
+
+curl http://localhost:3100/ready
+
+Expected response:
+ready
+
+3. Check Loki metrics:
+
+curl http://localhost:3100/metrics
+
+4. Loki endpoint:
+
+http://localhost:3100
+
+5. Log forwarding:
+
+For production-style log forwarding, a log collector such as Grafana Alloy
+can collect Docker/container logs and forward them to Loki.
+
+Note:
+Running Loki alone does not automatically forward Docker/Nomad logs.
